@@ -1,27 +1,251 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="pt-BR">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <link rel="stylesheet" href="style.css">
-  <script src="script.js"></script>
   <title>Testar botão</title>
+  <style>
+    :root {
+      --bg: #f4f5f7;
+      --card: #ffffff;
+      --text: #1f2430;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+      --accent: #2563eb;
+      --success: #16a34a;
+      --code-bg: #f1f3f7;
+    }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+      box-sizing: border-box;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+      padding: 2rem;
+      box-sizing: border-box;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: 0 10px 30px rgba(31, 36, 48, 0.06);
+    }
+
+    .header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    h1 {
+      font-size: 1.25rem;
+      font-weight: 600;
+    }
+
+    .badge {
+      padding: 0.25rem 0.625rem;
+      border-radius: 999px;
+      background: #eef2ff;
+      color: var(--accent);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .section {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .label {
+      color: var(--muted);
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .hint {
+      color: var(--muted);
+      font-size: 0.9375rem;
+      line-height: 1.5;
+    }
+
+    code,
+    .value {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.8125rem;
+    }
+
+    .code-block {
+      padding: 0.75rem 1rem;
+      border-radius: 8px;
+      background: var(--code-bg);
+      word-break: break-all;
+      line-height: 1.5;
+    }
+
+    .code-block b {
+      color: var(--accent);
+    }
+
+    .contact {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 1rem;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+
+    .contact.identified {
+      border-style: solid;
+      border-color: #bbf7d0;
+      background: #f0fdf4;
+    }
+
+    .dot {
+      flex-shrink: 0;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #d1d5db;
+      animation: pulse 1.6s ease-in-out infinite;
+    }
+
+    .identified .dot {
+      background: var(--success);
+      animation: none;
+    }
+
+    .contact-info {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.25rem;
+    }
+
+    .contact-info .value {
+      font-size: 0.9375rem;
+      word-break: break-all;
+    }
+
+    .contact-info small {
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+
+    button {
+      flex-shrink: 0;
+      padding: 0.5rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--card);
+      color: var(--text);
+      font: inherit;
+      font-size: 0.8125rem;
+      cursor: pointer;
+    }
+
+    button:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    button[hidden] {
+      display: none;
+    }
+
+    .warning {
+      color: #b45309;
+    }
+
+    @keyframes pulse {
+      50% {
+        opacity: 0.35;
+      }
+    }
+  </style>
 </head>
 
 <body>
-  <div
-    style="width: 100vw; height: 100vh; display: flex; justify-content: center; align-items: center; flex-direction: column; gap: 1rem;">
-    <p style="text-align: center; font-size: large; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">Para
-      adicionar seu botão do widget coloque o <br>parâmetro
-      <b>id-yunique=<span style="color: blue;">{id do botao}</span></b>
-    </p>
-    <p style="text-align: center; font-size: large; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;">
-      <b>Exemplo:</b><br>
-      https://guzin-dev.github.io/OpensWidget/teste?id-yunique=b75c53b6-8028-4a88-9c48-38924e41684c
-    </p>
-  </div>
+  <main class="card">
+    <div class="header">
+      <h1>Testar botão do widget</h1>
+      <span class="badge">teste</span>
+    </div>
+
+    <div class="section">
+      <span class="label">Widget</span>
+      <div class="code-block"><code id="widget-id"></code></div>
+    </div>
+
+    <div class="section">
+      <span class="label">Contato identificado</span>
+      <div class="contact" id="contact">
+        <span class="dot"></span>
+        <div class="contact-info">
+          <span class="value" id="contact-id">Aguardando identificação…</span>
+          <small id="contact-time">Interaja com o widget para identificar o contato.</small>
+        </div>
+        <button type="button" id="copy-contact" hidden>Copiar</button>
+      </div>
+    </div>
+
+    <div class="section">
+      <span class="label">Como usar</span>
+      <p class="hint">Adicione o parâmetro <code>id-yunique</code> com o id do botão na URL:</p>
+      <div class="code-block">
+        <code>https://guzin-dev.github.io/OpensWidget/teste?id-yunique=<b>b75c53b6-8028-4a88-9c48-38924e41684c</b></code>
+      </div>
+    </div>
+  </main>
+
   <script>
+    const widgetId = new URLSearchParams(window.location.search).get('id-yunique');
+    const widgetIdElement = document.getElementById('widget-id');
+    widgetIdElement.textContent = widgetId || 'Nenhum id-yunique informado na URL';
+    if (!widgetId) widgetIdElement.classList.add('warning');
+
+    const contactElement = document.getElementById('contact');
+    const contactIdElement = document.getElementById('contact-id');
+    const contactTimeElement = document.getElementById('contact-time');
+    const copyButton = document.getElementById('copy-contact');
+
+    window.addEventListener('yunique:contact-identified', (event) => {
+      const { contactId } = event.detail;
+      console.log('[yunique] contact identified:', contactId);
+
+      contactElement.classList.add('identified');
+      contactIdElement.textContent = contactId;
+      contactTimeElement.textContent = `Identificado às ${new Date().toLocaleTimeString('pt-BR')}`;
+      copyButton.hidden = false;
+    });
+
+    copyButton.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(contactIdElement.textContent);
+      copyButton.textContent = 'Copiado!';
+      setTimeout(() => (copyButton.textContent = 'Copiar'), 1500);
+    });
+
     (function (y, u, n, i, q) {
       const script = u.createElement("script"); script.src = n; script.defer = 'defer'; script.type = 'module';
       const div = u.createElement("div"); div.id = i; u.body.append(div); u.head.append(script);
